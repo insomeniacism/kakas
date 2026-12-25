@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Kakas: alat bantu Instagram",
+  "short_name": "Kakas",
+  "version": "0.3.0",
+  "description": "Unduh media, mode hantu, insight, pelacak follower, dan asisten posting. Gratis, open source, data tetap di browser Anda.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "unlimitedStorage", "downloads", "sidePanel", "alarms", "notifications"],
+  "host_permissions": ["https://www.instagram.com/*"],
+  "optional_host_permissions": ["http://127.0.0.1/*"],
+  "background": { "service_worker": "background/worker.js", "type": "module" },
+  "side_panel": { "default_path": "panel/panel.html" },
+  "action": { "default_title": "Buka Kakas" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_scripts": [
+    { "matches": ["https://www.instagram.com/*"], "js": ["page/hook.js"], "run_at": "document_start", "world": "MAIN" },
+    { "matches": ["https://www.instagram.com/*"], "js": ["content/extract.js", "content/content.js"], "run_at": "document_start" }
+  ]
+}
